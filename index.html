@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FAKSINE · Template v7.1.5 · smash-do-bairro · Smash do Bairro · 09/12/2026 12:58 -03 · cb738663 -->
+<!-- FAKSINE · Template v7.1.5 · smash-do-bairro · Smash do Bairro · 14/12/2026 22:47 -03 · 5a9a5817 -->
 <!-- Template V7 — FAKSINE. Base: modelo v6.2.3 (congelado). Os dados do estabelecimento vêm de config.json, injetados pelo build no bloco #store-config. Não edite dados de cliente neste arquivo. -->
 <html lang="pt-BR">
 <head>
@@ -124,6 +124,21 @@
   .btn-add-sm{
     flex:0 0 auto;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:8px;
     font-size:14px;font-weight:800;padding:8px 14px;cursor:pointer;
+  }
+  /* O cardápio usa a mesma linha para todas as categorias; appointment
+     mantém a geometria original de .row. */
+  .menu-row{gap:12px;padding:10px;margin-bottom:12px}
+  .menu-row .row-thumb{flex:0 0 35%;width:35%;height:auto;aspect-ratio:1/1;border-radius:10px}
+  .menu-row .row-body{overflow-wrap:anywhere}
+  .menu-row .row-head h3{min-width:0}
+  .menu-row .row-body p{line-height:1.4}
+  .menu-row .row-foot{margin-top:8px;gap:8px;flex-wrap:wrap}
+  .menu-row .btn-add-sm{min-height:40px;padding:8px 11px;white-space:nowrap}
+  @media(max-width:420px){
+    .menu-row{gap:10px;padding:8px}
+    .menu-row .row-body p{font-size:13px;line-height:1.35}
+    .menu-row .row-foot{margin-top:7px}
+    .menu-row .btn-add-sm{padding:7px 9px;font-size:13px}
   }
 
   /* ---------- Informações ---------- */
@@ -415,7 +430,7 @@
 
   <footer>
     <p><button class="linklike" id="privacy-link-footer" type="button">Política de Privacidade</button></p>
-    <p id="version-stamp">FAKSINE · Template v7.1.5 · smash-do-bairro · Smash do Bairro · 09/12/2026 12:58 -03 · cb738663</p>
+    <p id="version-stamp">FAKSINE · Template v7.1.5 · smash-do-bairro · Smash do Bairro · 14/12/2026 22:47 -03 · 5a9a5817</p>
   </footer>
 </div>
 
@@ -1209,7 +1224,7 @@ function renderMenu() {
     html += '<p class="section-note">' + cat.note + '</p>';
 
     items.forEach(function (it) {
-      if (it.cat === "smash") {
+      if (IS_APPOINTMENT && it.cat === "smash") {
         html += '<article class="card" data-id="' + it.id + '">';
         html += '<div class="thumb">' + imgTag(it) + '</div>';
         html += '<div class="card-body">' +
@@ -1221,7 +1236,7 @@ function renderMenu() {
                 '<button class="btn-add" type="button" data-open="' + it.id + '">Montar</button></div>';
         html += '</div></article>';
       } else {
-        html += '<article class="row" data-id="' + it.id + '">';
+        html += '<article class="row' + (IS_APPOINTMENT ? '' : ' menu-row') + '" data-id="' + it.id + '">';
         /* Sem foto (modo appointment): linha só de texto com barra de
            acento à esquerda, como o v2 — sem placeholder cinzento. */
         if (it.img) html += '<div class="row-thumb">' + imgTag(it) + '</div>';
@@ -1238,7 +1253,7 @@ function renderMenu() {
           html += '</div>';
         }
         html += '<div class="row-foot"><span class="price">' + fmt(it.price) + '</span>' +
-                '<button class="btn-add-sm" type="button" ' + ((IS_APPOINTMENT || it.cat === "bebidas") ? 'data-add="' + it.id + '"' : 'data-open="' + it.id + '"') + '>Adicionar</button></div>';
+                '<button class="btn-add-sm" type="button" ' + ((IS_APPOINTMENT || it.cat === "bebidas") ? 'data-add="' + it.id + '"' : 'data-open="' + it.id + '"') + '>' + (!IS_APPOINTMENT && it.cat === "smash" ? 'Montar' : 'Adicionar') + '</button></div>';
         html += '</div></article>';
       }
     });
